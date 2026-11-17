@@ -1,0 +1,6 @@
+# All optional - the app runs with plain Python + Tkinter.
+pillow          # JPG/WEBP/BMP previews, animated GIFs, full-view lightbox
+opencv-python   # live video preview (play / pause / seek)
+send2trash      # deletes go to the Recycle Bin instead of being permanent
+pygame-ce       # music playback (MP3, WAV, OGG, FLAC) with pause, seek and volume
+pypdfium2       # PDF page preview with Prev / Next

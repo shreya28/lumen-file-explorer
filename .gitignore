@@ -1,0 +1,9 @@
+# Generated demo files (recreate with: python make_samples.py)
+Sample Media/
+
+# Build / download artifacts
+*.zip
+
+# Python
+__pycache__/
+*.pyc
