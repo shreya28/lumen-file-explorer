@@ -132,7 +132,10 @@ SORT_KEYS = {
     "Type":     lambda e: (e["ext"], e["name"].lower()),
 }
 
-SAMPLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Sample Media")
+# Next to the script, or next to LumenExplorer.exe when packaged with PyInstaller
+APP_DIR = (os.path.dirname(sys.executable) if getattr(sys, "frozen", False)
+           else os.path.dirname(os.path.abspath(__file__)))
+SAMPLE_DIR = os.path.join(APP_DIR, "Sample Media")
 SPIN = "◐◓◑◒"
 MAX_RECURSIVE = 5000
 PY_KW = (r"\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|"
@@ -526,9 +529,11 @@ class FileExplorer:
         self.S = root.winfo_fpixels("1i") / 96.0           # DPI scale
 
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-        w, h = min(self.px(1380), int(sw * 0.92)), min(self.px(860), int(sh * 0.88))
+        w, h = min(self.px(1380), int(sw * 0.92)), min(self.px(860), int(sh * 0.80))   # leave room for the taskbar
         root.title(APP_NAME)
-        root.geometry(f"{w}x{h}+{(sw - w) // 2}+{max(0, (sh - h) // 3)}")
+        root.geometry(f"{w}x{h}+{(sw - w) // 2}+{max(0, (sh - h) // 4)}")
+        if IS_WIN:
+            root.state("zoomed")          # open maximized: always fits the screen, above the taskbar
         root.minsize(min(self.px(1040), sw), min(self.px(620), sh))
         root.configure(bg=C["bg"])
         root.protocol("WM_DELETE_WINDOW", self._on_close)

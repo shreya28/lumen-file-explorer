@@ -3,6 +3,9 @@ Sample Media/
 
 # Build / download artifacts
 *.zip
+dist/
+build/
+*.spec
 
 # Python
 __pycache__/
